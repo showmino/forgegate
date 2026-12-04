@@ -68,4 +68,7 @@ forge op watch op_9f2c4a1b0c3d
 
 ## In the Dashboard
 
-The Environments page lists every preview with the time it has left.
+The dashboard's Home page lists the open previews (a team member sees their
+team's) with the time each has left, and **Extend** and **Destroy** for those
+who may. A service's page lists its own previews, with **Preview env** to
+start one.

@@ -126,7 +126,8 @@ apply, give the app what it needs in `forge.yaml`: plain values in
 the first apply, so the app should start without them.
 
 The service's page in the dashboard shows the app's deployments and
-previews, the infrastructure in its overview, and an **Approvals** tab.
+previews, the infrastructure in its overview, and its production approvals
+under **Deploys**.
 `forge service get shop` says `opentofu, deploys itself from GitHub Actions;
 its app runs on Forge`. Deleting the service takes down the app's
 deployments and previews, then the repo's GitHub environments and cloud
@@ -150,11 +151,11 @@ deploy it.
    approvals/apr_3950f08e3db4a99f asks team platform to approve 1a2b3c4 in production
    ```
 
-3. Someone else on your team approves it, on the dashboard's **Approvals**
-   page or with the CLI. Your team sees it waiting without looking for it: the
-   dashboard's Home page lists it under **Needs you** ("Production of
-   infra-network waits for your team's approval"), and the sidebar shows how
-   many runs wait beside **Approvals**. A run you started yourself is listed
+3. Someone else on your team approves it from the dashboard's Home page or
+   with the CLI. Your team sees it waiting without looking for it: Home lists
+   it under **Needs you** ("Production of infra-network waits for your team's
+   approval"), with **Approve** and **Reject**. The sidebar shows how many
+   runs wait beside **Home**. A run you started yourself is listed
    too, though someone else has to approve it unless your team has an
    exception or your Forge allows self-approval (see below).
 
@@ -223,8 +224,8 @@ forge approval exception revoke infra-network --reason 'Bo joined the team'
 In the dashboard, open the repo's page: its Infrastructure section shows the
 exception, and members of the owning team (and admins) see **Ask for an
 exception**, or **Revoke exception** when the repo has one. The dialog asks for
-the reason and links the pull request Forge opens. The Approvals page lists
-every exception, with **Revoke** for the teams that may revoke it.
+the reason and links the pull request Forge opens. Admins see every exception
+under **Platform** › **Approvals**, with **Revoke**.
 
 ## For the Platform Team
 

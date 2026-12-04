@@ -361,13 +361,25 @@ The name is never taken from forge.yaml: you always type it.
 
 ## In the Dashboard
 
-The **Catalog** (`https://forge.example.com/services`) lists every service
-with its owner, its tier and the environment where it hurts most, broken
-first. Search by name or team, or pick an owner, a tier or a status
-(**Needs attention**, **Healthy**, **Ready to promote**: staging runs a
-healthy commit production does not). Its tabs lead to the templates, the
-resources of every service and, for admins, the clusters.
+**Services** (`https://forge.example.com/services`) lists every service
+with its team, its tier, the environment where it hurts most (broken
+first), its resources and its last deploy. You can search by name or team,
+or filter by:
 
-Each service's Settings page changes the owner, contacts, lifecycle, tier
-and SLO target, and
-its Danger zone holds the delete.
+- **Team**: one team, or **No owner** for the services that name no team
+  or a team that is not on GitHub;
+- **Tier**;
+- **Status**: **Needs attention**, **Healthy**, or **Ready to promote**
+  (staging runs a healthy commit that production does not);
+- **Resources**: **Has resources**, or **Needs a look** for a failed or
+  degraded one.
+
+An address can carry a filter: `/services?team=none` or
+`/services?resources=attention`.
+
+Admins also see the teams under **Platform** › **Teams**: each team's
+members, services and last deploy, and the services that need an owner.
+
+A service's gear button opens its settings. They change the owner,
+contacts, lifecycle, tier and SLO target, and the danger zone holds the
+delete.

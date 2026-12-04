@@ -64,10 +64,11 @@ self-served   75% (15 of 20)  60% (6 of 10)
   (`admin` or `member`) since Forge 0.54.0; older changes do not count here.
 
 Dry runs and refused calls do not count. The numbers are at most five
-minutes old. In the dashboard, the **Adoption** page shows them with what is
+minutes old. In the dashboard, admins see them under **Platform** › **Adoption**, with what is
 stuck (teams with no service, failing services, resources not ready) and
 the last 12 weeks.
 
 ## In the Dashboard
 
-The Audit log page has the same filters.
+The **Everything** view of the **Activity** page is the audit log, with the
+same filters. A service's page links to its own events.

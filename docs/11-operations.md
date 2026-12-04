@@ -52,4 +52,6 @@ restarts. The [audit log](15-audit-log.md) keeps the outcome for good.
 
 ## In the Dashboard
 
-The Operations page lists them, and each has a page that streams its progress.
+The **Running** view of the dashboard's **Activity** page lists them, the
+running ones first. Each has a page that streams its progress. Home shows
+what is running now.

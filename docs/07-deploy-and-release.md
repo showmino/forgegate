@@ -290,36 +290,40 @@ forge deploy promote podinfo
 
 ## In the Dashboard
 
-The dashboard's **Home** page (`https://forge.example.com/`) starts with the
-actions your role allows, such as **Create a service** and **Deploy a
-change**, and four numbers:
+The dashboard's menu has four places: **Home**, **Services**, **Activity**
+and **Docs**. Admins also see **Platform**.
 
-- the services in the catalog (your team's, if you are in a team);
-- the deploys started today, and how many of the finished ones succeeded;
-- what needs you: production runs waiting for your team's approval,
-  services that are degraded, not running or out of sync, deploys that
-  failed, and previews that end within six hours;
-- how production is doing.
+**Home** (`https://forge.example.com/`) shows what needs you, and says so
+when nothing does. **Needs you** lists, in order:
 
-Under them, **Services that need a look first** (or **Your services**, for a
-team member) shows each service in the environment where it hurts most,
-broken first. When something needs you, **Needs you** sits next to it and
-lists the problems with a button to open or extend each; when nothing does,
-the services have the row to themselves. At the bottom are the deploys that
-ended in the last 24 hours, the status of production, staging, previews,
-deploys and clusters, and quick links.
+- production runs waiting for your team's approval, with **Approve** and
+  **Reject**;
+- services that are degraded, not running or out of sync;
+- deploys that failed in the last 24 hours;
+- previews that failed or end within six hours, with **Extend**.
 
-The **Deployments** page shows today in four numbers (deploys, success rate,
-median duration, failures) and every deploy, promotion and rollback of the
-last 7 days. Search, or pick a service, an environment or a status; click a
-row to see its details, its operation and its Argo CD application.
+A team member sees only their team's. A reader sees the problems, without
+the buttons. Below the list are three cards:
 
-A service's page in the dashboard shows both environments, with
-Promote and Roll back buttons behind a confirmation. For a service that runs
+- **Your team's services** (for others, **Services that need a look
+  first**), each in the environment where it hurts most;
+- **Running now**: the work in progress;
+- the open previews, with the time each has left.
+
+**Activity** (`https://forge.example.com/activity`) has three views:
+
+- **Running**: the operations.
+- **Deploys** (the default): every deploy, promotion and rollback of the
+  last 7 days. Search, or pick a service, an environment or a status. Click
+  a row to see its details, its operation and its Argo CD application.
+- **Everything**: the audit log.
+
+A service's page in the dashboard shows both environments. Each
+environment's row has **Roll back**, **Restart** and **Scale**, for whoever
+may use them, all behind a confirmation. Under each status are the pod
+count, whether it is autoscaled and when it was last restarted (see
+[Restart and Scale](#restart-and-scale)). **Promote** is at the top of the
+page. For a service that runs
 an image, **Deploy** asks for an image tag instead of a branch; left empty,
 it is the tag in the service's forge.yaml. Such a service offers no preview
 environments.
-
-Its **Actions** tab, for the service's team, shows each environment's pod
-count, whether it is autoscaled and when it was last restarted, with
-**Restart** and **Scale** (see [Restart and Scale](#restart-and-scale)).

@@ -19,7 +19,7 @@ forge docs get payments --pages              # the pages, in menu order
 forge docs get payments api/errors.md -o json | jq -r .editUrl
 ```
 
-In the dashboard: the **TechDocs** page, and the Docs tab of a service.
+In the dashboard: **Docs** in the menu (the TechDocs page), and the Docs tab of a service.
 
 ## Search Docs
 

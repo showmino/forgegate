@@ -37,8 +37,8 @@ forge policy set images.pinned-version --mode enforce      # back to the default
 forge policy set resources.production-ha --mode off --dry-run
 ```
 
-Every change is in the audit log (`rule.update`). In the dashboard, the
-**Rules** page lists the rules by kind, with a switch for admins.
+Every change is in the audit log (`rule.update`). In the dashboard, admins
+see the rules by kind under **Platform** › **Rules**, each with a switch.
 
 ## The Rules You Can Switch
 

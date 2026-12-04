@@ -80,9 +80,10 @@ forge resource get payments/staging/main
 
 ## In the Dashboard
 
-The **Resources** page (a tab of the Catalog) lists the databases of every
-service in each environment, with their state and health; search them or
-pick an environment.
+The **Services** page has a **Resources** column: how many resources each
+service has, with the state of the one in the worst shape. Its
+**Resources** filter keeps the services that have any, or those with one
+that failed or is degraded (**Needs a look**).
 
 A service's page has a **Resources** tab once it has a database or a plan.
 It lists each database per environment with its settings, its state, the

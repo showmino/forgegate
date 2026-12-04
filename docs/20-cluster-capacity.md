@@ -91,7 +91,7 @@ uses for it (Argo CD's) may have changed.
 
 ## In the Dashboard
 
-Admins see **Clusters** in the sidebar, under Run. The page lists the clusters
+Admins see **Platform** in the sidebar. Its **Clusters** tab lists the clusters
 with their status and a CPU and a memory bar; a bar turns amber from 80% used
 and red from 90%. A cluster Forge could not read says **Unavailable** with the
 reason. Select a cluster's name for its pods and every node, and **Open in

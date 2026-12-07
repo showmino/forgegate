@@ -316,9 +316,33 @@ When repository protection is enabled, the owner team is also the only
 `main`. An approved alternate reviewer team can replace it; the alternate
 must already have Maintain access. Revoking that exception requires the
 alternate team to approve the PR that restores the owning team in `CODEOWNERS`.
-An active team-of-one production exception for an infrastructure repo waives
-approving reviews for that repo's pull requests; the pull-request requirement
-and required checks remain. See [A Team of One](21-infrastructure-repos.md#a-team-of-one).
+### A Team of One
+
+GitHub never lets the author of a pull request approve it, so a team with one
+member cannot merge anything into its service's `main`. Ask the platform team
+for an exception for that service:
+
+```sh
+forge approval exception request payments --reason 'I am the only one on the team'
+```
+
+Or, in the dashboard, open the service, click the gear for its settings, and
+under **Exception** click **Ask for an exception**. Members of the owning team
+and admins see it.
+
+Either way, Forge opens a pull request in the deploy repo. Once a platform
+team member other than you approves it and squash-merges it, the exception
+holds. Forge then changes the repo's rule so that pull requests to `main` need
+no approving review. They still need a pull request and the required checks.
+The service's settings show whether the exception holds and, if it does not,
+why. To end it, click **Revoke exception** there, or run:
+
+```sh
+forge approval exception revoke payments --reason 'Bo joined the team'
+```
+
+For an infrastructure repo the same exception also lets the team approve its
+own production runs. See [A Team of One](21-infrastructure-repos.md#a-team-of-one).
 
 Only repos in your organization are changed. To check who has
 access, open the repo's **Settings → Collaborators and teams**, or run:

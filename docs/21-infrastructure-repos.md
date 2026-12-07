@@ -212,7 +212,9 @@ approval on GitHub each time, so a file that got there some other way does not
 count. While the exception is active, pull requests to that service still
 require a pull request and all required checks, but no approving review. The
 exception grant and revocation are themselves reviewed pull requests; revoking
-the exception restores the normal review requirement.
+the exception restores the normal review requirement. A service that is not an
+infrastructure repo can have an exception too, for its pull requests alone; see
+[A Team of One](12-catalog.md#a-team-of-one) in the catalog.
 
 ```sh
 forge approval exception list
@@ -222,7 +224,8 @@ forge approval exception revoke infra-network --reason 'Bo joined the team'
 `list` shows each exception and whether it holds; if it does not, it says why.
 
 In the dashboard, open the repo's page: its Infrastructure section shows the
-exception, and members of the owning team (and admins) see **Ask for an
+exception. To ask for one, click the gear for the repo's settings: under
+**Exception**, members of the owning team (and admins) see **Ask for an
 exception**, or **Revoke exception** when the repo has one. The dialog asks for
 the reason and links the pull request Forge opens. Admins see every exception
 under **Platform** › **Approvals**, with **Revoke**.

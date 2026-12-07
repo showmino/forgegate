@@ -198,7 +198,7 @@ certificate must be trusted there.
 | `web.enabled` | `true` | Run the dashboard. `false` leaves only the API, the CLI and the login, or a dashboard of your own named in `web.origins` |
 | `web.origins` | `[]` | Addresses of dashboards that run elsewhere, for example the dashboard deployed as a Forge service in staging and production: `[https://forge.example.com, https://forge-staging.example.com]`. Each may sign in (`<origin>/auth/callback` is allowed) and call the API from a browser. Lower case, `https://host`, no path |
 | `web.image.repository` | `ghcr.io/showmino/forge-web` | The dashboard's image |
-| `web.image.tag` | `v0.1.34` (in `0.33.0`) | The dashboard has versions of its own; each chart release pins one |
+| `web.image.tag` | the newest dashboard when the chart was released | The dashboard has versions of its own; each chart release pins the one that was newest. Set it to run another |
 | `web.replicas` | `1` | Dashboard pods |
 | `web.resources` | requests `cpu: 10m`, `memory: 96Mi`; limits `memory: 384Mi` | The dashboard's resources |
 

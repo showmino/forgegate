@@ -232,10 +232,11 @@ v1.13.0 or later), CI tests and builds each change once, on its pull request:
 - **On `main`** the tests do not run again. If an image of the same tree
   exists, CI tags it with the merge commit's `<sha7>` instead of building it
   again, and deploys it to staging. A branch that contains the current `main`
-  when it merges gives `main` exactly that tree; otherwise CI builds the image
-  of `main` without running the tests again. So merge only branches that
-  contain the current `main`, as GitHub's "Require branches to be up to date"
-  setting enforces.
+  when it merges gives `main` exactly that tree.
+- **A branch that is behind `main`** merges into code no pull request tested:
+  CI builds that image without tests and deploys it to staging. Forge does not
+  stop this. Merge only branches that contain the current `main`, or turn on
+  "Require branches to be up to date before merging" in the repo's settings.
 
 ## Wait or Don't Wait
 

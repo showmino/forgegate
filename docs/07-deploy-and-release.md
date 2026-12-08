@@ -223,6 +223,21 @@ The template CI deploys `main` to staging:
   internet, run the job on your own runners in its network.
 - **Production stays with people:** `forge deploy promote`.
 
+In a service made from the `nextjs` or `nextjs-infra` template (templates
+v1.13.0 or later), CI tests and builds each change once, on its pull request:
+
+- **On a pull request** from the repo, the tests run, then the image is built
+  and tagged `ghcr.io/my-org/<service>:<sha7>` (the branch's commit, which a
+  preview runs) and `:tree-<tree>` (the commit's Git tree, that is the code).
+- **On `main`** the tests do not run again. If an image of the same tree
+  exists, CI tags it with the merge commit's `<sha7>` instead of building it
+  again, and deploys it to staging. A branch that contains the current `main`
+  when it merges gives `main` exactly that tree.
+- **A branch that is behind `main`** merges into code no pull request tested:
+  CI builds that image without tests and deploys it to staging. Forge does not
+  stop this. Merge only branches that contain the current `main`, or turn on
+  "Require branches to be up to date before merging" in the repo's settings.
+
 ## Wait or Don't Wait
 
 Deploy, promote and rollback watch until Argo CD reports the result. To start
